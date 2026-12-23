@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19050B"/>
+      <stop offset="50%" stop-color="#450A1B"/>
+      <stop offset="100%" stop-color="#0D0306"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="40%" r="36%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#F5B731" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#19050B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <!-- Art Deco geometric frame -->
+  <rect x="20" y="20" width="360" height="560" fill="none" stroke="#F5B731" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="28" y="28" width="344" height="544" fill="none" stroke="#F5B731" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Velvet curtains -->
+  <path d="M0 0 L118 0 Q72 190 96 390 L0 440 Z" fill="#6D0B24" opacity="0.88"/>
+  <path d="M400 0 L282 0 Q328 190 304 390 L400 440 Z" fill="#6D0B24" opacity="0.88"/>
+  <!-- Spotlight -->
+  <polygon points="200,0 78,440 322,440" fill="#FEF3C7" opacity="0.06"/>
+  <circle cx="200" cy="242" r="142" fill="url(#spot)"/>
+  <!-- Emerald Diamond -->
+  <g transform="translate(200,242)">
+    <polygon points="0,-68 58,-22 38,62 -38,62 -58,-22" fill="#10B981" stroke="#A7F3D0" stroke-width="2" filter="url(#glow)"/>
+    <polygon points="0,-68 58,-22 38,62 -38,62 -58,-22" fill="#059669" stroke="#D1FAE5" stroke-width="1.8"/>
+    <polygon points="0,-68 28,-18 -28,-18" fill="#6EE7B7"/>
+    <polygon points="-28,-18 28,-18 0,62" fill="#34D399" opacity="0.8"/>
+    <polygon points="-58,-22 -28,-18 -38,62" fill="#047857"/>
+    <polygon points="58,-22 28,-18 38,62" fill="#047857"/>
+    <line x1="-58" y1="-22" x2="58" y2="-22" stroke="#ECFDF5" stroke-width="1.4" opacity="0.7"/>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#FEF08A">
+    <path d="M200 132 L204 146 L218 150 L204 154 L200 168 L196 154 L182 150 L196 146 Z"/>
+    <path d="M120 218 L122 226 L130 228 L122 230 L120 238 L118 230 L110 228 L118 226 Z"/>
+    <path d="M282 262 L284 270 L292 272 L284 274 L282 282 L280 274 L272 272 L280 270 Z"/>
+  </g>
+  <!-- Pedestal -->
+  <rect x="148" y="346" width="104" height="96" fill="#14040A" stroke="#F5B731" stroke-opacity="0.5"/>
+  <rect y="438" width="400" height="162" fill="#0E0206" opacity="0.92"/>
+  <line x1="56" y1="494" x2="344" y2="494" stroke="#F5B731" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="200" y="482" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="11" letter-spacing="5">A STYLISH CAPER</text>
+  <text x="200" y="532" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="35" font-weight="800" letter-spacing="6">VELVET</text>
+  <text x="200" y="566" text-anchor="middle" fill="#FB7185" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="10">HEIST</text>
+</svg>

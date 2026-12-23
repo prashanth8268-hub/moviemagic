@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="38%" stop-color="#4C1D95"/>
+      <stop offset="68%" stop-color="#BE185D"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#FBCFE8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky)"/>
+  <circle cx="200" cy="306" r="145" fill="url(#sun)"/>
+  <!-- Floating Emerald Islands -->
+  <g transform="translate(36,192)">
+    <polygon points="0,34 106,34 78,86 42,96 18,68" fill="#1E1B4B"/>
+    <ellipse cx="53" cy="32" rx="54" ry="18" fill="#10B981"/>
+    <circle cx="32" cy="18" r="16" fill="#059669"/><circle cx="70" cy="20" r="13" fill="#34D399"/>
+    <rect x="64" y="42" width="5" height="90" fill="#7DD3FC" opacity="0.65"/>
+  </g>
+  <g transform="translate(262,158)">
+    <polygon points="0,28 96,28 70,74 36,84 14,58" fill="#1E1B4B"/>
+    <ellipse cx="48" cy="26" rx="48" ry="16" fill="#059669"/>
+    <circle cx="38" cy="12" r="15" fill="#10B981"/><circle cx="62" cy="16" r="11" fill="#34D399"/>
+  </g>
+  <!-- Fluffy sunlit clouds -->
+  <g fill="#FCE7F3" opacity="0.88">
+    <circle cx="70" cy="402" r="46"/><circle cx="132" cy="388" r="56"/>
+    <circle cx="212" cy="400" r="50"/><circle cx="288" cy="386" r="58"/><circle cx="352" cy="406" r="48"/>
+  </g>
+  <rect y="410" width="400" height="190" fill="#1E1B4B" opacity="0.88"/>
+  <!-- Golden Airship -->
+  <g transform="translate(132,256)">
+    <ellipse cx="68" cy="26" rx="64" ry="30" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+    <ellipse cx="68" cy="26" rx="46" ry="30" fill="none" stroke="#D97706" stroke-width="1.5" opacity="0.6"/>
+    <path d="M4 26 L-18 14 L-12 36 Z" fill="#F43F5E"/>
+    <line x1="46" y1="54" x2="54" y2="74" stroke="#F5B731" stroke-width="1.6"/>
+    <line x1="90" y1="54" x2="82" y2="74" stroke="#F5B731" stroke-width="1.6"/>
+    <path d="M46 74 L90 74 L82 92 L54 92 Z" fill="#78350F" stroke="#FDE68A" stroke-width="1.2"/>
+  </g>
+  <!-- Floating lanterns -->
+  <g fill="#FEF08A">
+    <circle cx="96" cy="96" r="4" filter="url(#glow)"/><circle cx="96" cy="96" r="2.2"/>
+    <circle cx="196" cy="118" r="5" filter="url(#glow)"/><circle cx="196" cy="118" r="2.6"/>
+    <circle cx="284" cy="86" r="4" filter="url(#glow)"/><circle cx="284" cy="86" r="2"/>
+    <circle cx="332" cy="296" r="4" filter="url(#glow)"/><circle cx="332" cy="296" r="2"/>
+    <circle cx="52" cy="312" r="4" filter="url(#glow)"/><circle cx="52" cy="312" r="2"/>
+  </g>
+  <line x1="56" y1="494" x2="344" y2="494" stroke="#C4B5FD" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="200" y="482" text-anchor="middle" fill="#E9D5FF" font-family="sans-serif" font-size="11" letter-spacing="5">ANIMATED 3D ADVENTURE</text>
+  <text x="200" y="532" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="36" font-weight="800" letter-spacing="5">CLOUD</text>
+  <text x="200" y="566" text-anchor="middle" fill="#FDE68A" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="8">KINGDOM</text>
+</svg>

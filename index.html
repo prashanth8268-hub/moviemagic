@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Movie Magic — Book Movie Tickets Online{% endblock %}
+
+{% block content %}
+<!-- Hero Showcase -->
+<section class="hero">
+  <div class="hero-bg" style="background-image: url('{{ url_for('static', filename='images/hero-cinema.svg') }}');"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        Instant Booking &bull; Real-Time Seats &bull; SNS Confirmation
+      </div>
+      <h1>Cinema Nights, <br /><span class="gradient-text">Booked in Seconds.</span></h1>
+      <p class="hero-subtitle">
+        Skip the queues and weekend sellouts. Discover blockbusters across your city, pick your exact recliner or IMAX seat, and receive instant digital e-tickets.
+      </p>
+      <div class="hero-cta">
+        <a href="#nowShowing" class="btn btn-primary btn-lg">Explore Now Showing</a>
+        {% if not current_user %}
+          <a href="{{ url_for('auth_page') }}?tab=register" class="btn btn-glass btn-lg">Create Free Account</a>
+        {% else %}
+          <a href="{{ url_for('my_bookings') }}" class="btn btn-glass btn-lg">View My Tickets</a>
+        {% endif %}
+      </div>
+      <div class="hero-metrics">
+        <div><strong>6+</strong><span>Blockbuster Titles</span></div>
+        <div><strong>4</strong><span>Metro Cities</span></div>
+        <div><strong>IMAX / 4DX</strong><span>Premium Formats</span></div>
+        <div><strong>&lt;1s</strong><span>SNS Dispatch</span></div>
+      </div>
+    </div>
+
+    <div class="hero-spotlight" id="heroSpotlight">
+      <!-- Populated by JS with featured movie card -->
+    </div>
+  </div>
+</section>
+
+<!-- Search & Filters Bar -->
+<section class="filter-section" id="nowShowing">
+  <div class="container">
+    <div class="search-panel card-glass">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="movieSearch" placeholder="Search movies, actors, directors, or genres..." autocomplete="off" />
+        <button type="button" class="clear-btn" id="clearSearchBtn" hidden>&times;</button>
+      </div>
+
+      <div class="filter-selects">
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="all">All Genres</option>
+        </select>
+        <select id="languageFilter" aria-label="Filter by language">
+          <option value="all">All Languages</option>
+        </select>
+        <select id="formatFilter" aria-label="Filter by format">
+          <option value="all">All Formats</option>
+        </select>
+        <select id="sortFilter" aria-label="Sort movies">
+          <option value="rating">Top Rated</option>
+          <option value="votes">Most Popular</option>
+          <option value="newest">Latest Release</option>
+          <option value="title">A – Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-head mt-8">
+      <div>
+        <h2>Now Showing <span class="count-chip" id="nowShowingCount">0</span></h2>
+        <p class="muted" id="showingSubtitle">Handpicked shows across all cities</p>
+      </div>
+      <div class="quick-pills" id="genrePills"></div>
+    </div>
+
+    <div class="movie-grid" id="nowShowingGrid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Offers Strip -->
+<section class="offers-section" id="offers">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Exclusive Movie Offers</h2>
+        <p class="muted">Apply these promo codes during seat checkout for instant savings.</p>
+      </div>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-badge">FLAT ₹50 OFF</div>
+        <h3>Midweek Magic</h3>
+        <p>Save ₹50 on any movie ticket subtotal above ₹300.</p>
+        <button type="button" class="promo-copy" data-code="MAGIC50">MAGIC50 <span>Copy</span></button>
+      </div>
+      <div class="offer-card offer-gold">
+        <div class="offer-badge">FLAT ₹100 OFF</div>
+        <h3>First Show Special</h3>
+        <p>Enjoy ₹100 off on bookings above ₹500 for registered members.</p>
+        <button type="button" class="promo-copy" data-code="FIRST100">FIRST100 <span>Copy</span></button>
+      </div>
+      <div class="offer-card offer-teal">
+        <div class="offer-badge">15% OFF</div>
+        <h3>Weekend Rush Saver</h3>
+        <p>Get 15% off up to ₹200 on IMAX, 4DX, and Dolby Atmos bookings.</p>
+        <button type="button" class="promo-copy" data-code="WEEKEND15">WEEKEND15 <span>Copy</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Coming Soon -->
+<section class="coming-section" id="comingSoon">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Coming Soon</h2>
+        <p class="muted">Upcoming premieres opening soon for advance bookings.</p>
+      </div>
+    </div>
+    <div class="movie-grid" id="comingSoonGrid"></div>
+  </div>
+</section>
+
+<!-- AWS Cloud Architecture Highlights -->
+<section class="cloud-section">
+  <div class="container">
+    <div class="cloud-banner">
+      <div class="cloud-banner-head">
+        <span class="eyebrow">Built for Peak Weekend Traffic</span>
+        <h2>Powered by AWS Cloud Architecture</h2>
+      </div>
+      <div class="aws-cards">
+        <div class="aws-mini">
+          <div class="aws-icon">EC2</div>
+          <h4>Amazon EC2</h4>
+          <p>Runs Python Flask behind Gunicorn &amp; Nginx for reliable high-availability serving.</p>
+        </div>
+        <div class="aws-mini">
+          <div class="aws-icon ddb">DDB</div>
+          <h4>Amazon DynamoDB</h4>
+          <p>Stores users, movies, shows &amp; bookings with optimistic concurrency seat locking.</p>
+        </div>
+        <div class="aws-mini">
+          <div class="aws-icon sns">SNS</div>
+          <h4>Amazon SNS</h4>
+          <p>Dispatches instant booking confirmations, cancellations &amp; welcome alerts via email.</p>
+        </div>
+        <div class="aws-mini">
+          <div class="aws-icon iam">IAM</div>
+          <h4>AWS IAM Role</h4>
+          <p>Zero hardcoded keys—EC2 authenticates using a least-privilege instance profile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initHomePage();
+  });
+</script>
+{% endblock %}

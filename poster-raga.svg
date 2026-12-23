@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05171B"/>
+      <stop offset="48%" stop-color="#0E343B"/>
+      <stop offset="78%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#070B12"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="28%" r="40%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0E343B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#F5B731"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <rect width="400" height="600" fill="url(#lanternGlow)"/>
+  <!-- Moon -->
+  <circle cx="295" cy="110" r="36" fill="url(#moon)" opacity="0.92"/>
+  <circle cx="295" cy="110" r="56" fill="#FDE68A" opacity="0.16" filter="url(#soft)"/>
+  <!-- Strings of warm lanterns -->
+  <path d="M-10 88 Q200 185 410 74" fill="none" stroke="#FDE68A" stroke-opacity="0.4" stroke-width="1.2"/>
+  <g>
+    <circle cx="54" cy="118" r="14" fill="#F59E0B" opacity="0.22" filter="url(#soft)"/><ellipse cx="54" cy="118" rx="6" ry="8" fill="#FDE68A"/>
+    <circle cx="112" cy="138" r="16" fill="#F59E0B" opacity="0.25" filter="url(#soft)"/><ellipse cx="112" cy="138" rx="7" ry="9" fill="#FBBF24"/>
+    <circle cx="176" cy="147" r="18" fill="#F59E0B" opacity="0.28" filter="url(#soft)"/><ellipse cx="176" cy="147" rx="8" ry="10" fill="#FEF08A"/>
+    <circle cx="240" cy="142" r="16" fill="#F59E0B" opacity="0.25" filter="url(#soft)"/><ellipse cx="240" cy="142" rx="7" ry="9" fill="#FBBF24"/>
+    <circle cx="348" cy="108" r="14" fill="#F59E0B" opacity="0.22" filter="url(#soft)"/><ellipse cx="348" cy="108" rx="6" ry="8" fill="#FDE68A"/>
+  </g>
+  <!-- Archway courtyard silhouette -->
+  <path d="M0 0 L400 0 L400 600 L0 600 Z M58 430 L58 238 Q58 148 200 112 Q342 148 342 238 L342 430 Z" fill="#041013" fill-rule="evenodd" opacity="0.65"/>
+  <!-- Rain streaks -->
+  <g stroke="#5EEAD4" stroke-opacity="0.22" stroke-width="1">
+    <line x1="88" y1="160" x2="72" y2="250"/><line x1="142" y1="185" x2="122" y2="290"/>
+    <line x1="210" y1="170" x2="192" y2="265"/><line x1="276" y1="190" x2="258" y2="290"/>
+    <line x1="322" y1="160" x2="306" y2="245"/><line x1="120" y1="295" x2="104" y2="395"/>
+    <line x1="264" y1="300" x2="248" y2="405"/>
+  </g>
+  <!-- Soundwave / Musical Curves -->
+  <path d="M0 326 Q100 286 200 326 T400 326" fill="none" stroke="#14B8A6" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M0 338 Q100 374 200 338 T400 338" fill="none" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Wet courtyard reflection -->
+  <rect x="0" y="424" width="400" height="176" fill="#050B0E"/>
+  <ellipse cx="200" cy="436" rx="140" ry="18" fill="#F59E0B" opacity="0.18" filter="url(#soft)"/>
+  <!-- Violinist & Dancer silhouette -->
+  <g fill="#030709">
+    <circle cx="164" cy="296" r="13"/>
+    <path d="M148 314 Q164 308 180 316 L186 426 L142 426 Z"/>
+    <path d="M174 328 L208 312 L212 318 L178 336 Z" fill="#FBBF24" opacity="0.75"/>
+    <line x1="186" y1="296" x2="220" y2="342" stroke="#FDE68A" stroke-width="1.8" opacity="0.8"/>
+    <circle cx="240" cy="306" r="12"/>
+    <path d="M226 322 Q242 318 256 328 L272 426 L216 426 Z"/>
+    <path d="M226 328 Q210 310 218 286" stroke="#030709" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <line x1="56" y1="494" x2="344" y2="494" stroke="#14B8A6" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="200" y="482" text-anchor="middle" fill="#99F6E4" font-family="sans-serif" font-size="11" letter-spacing="5">DOLBY ATMOS ROMANCE</text>
+  <text x="200" y="532" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="31" font-weight="800" letter-spacing="4">MIDNIGHT</text>
+  <text x="200" y="566" text-anchor="middle" fill="#FBBF24" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="10">RAGA</text>
+</svg>

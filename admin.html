@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}Cinema Admin Console | Movie Magic{% endblock %}
+
+{% block content %}
+<section class="page-section admin-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Cinema Operations Console</span>
+        <h1>Admin Dashboard</h1>
+      </div>
+      <div class="admin-head-actions">
+        <button type="button" class="btn btn-glass btn-sm" id="testSnsBtn">Send Test SNS Alert</button>
+        {% if app_mode == 'demo' %}
+          <button type="button" class="btn btn-danger-outline btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="adminKpis">
+      <div class="kpi-card"><small>Confirmed Revenue</small><strong class="mono" id="kpiRevenue">₹0</strong></div>
+      <div class="kpi-card"><small>Tickets Sold</small><strong class="mono" id="kpiTickets">0</strong></div>
+      <div class="kpi-card"><small>Confirmed Bookings</small><strong class="mono" id="kpiBookings">0</strong></div>
+      <div class="kpi-card"><small>Active Shows</small><strong class="mono" id="kpiShows">0</strong></div>
+      <div class="kpi-card"><small>Movies Catalog</small><strong class="mono" id="kpiMovies">0</strong></div>
+      <div class="kpi-card"><small>SNS Notifications</small><strong class="mono" id="kpiNotifs">0</strong></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-bar mt-6">
+      <button type="button" class="tab-btn active" data-tab="adminOverview">Overview</button>
+      <button type="button" class="tab-btn" data-tab="adminMovies">Movies</button>
+      <button type="button" class="tab-btn" data-tab="adminTheatres">Theatres</button>
+      <button type="button" class="tab-btn" data-tab="adminShows">Showtimes</button>
+      <button type="button" class="tab-btn" data-tab="adminBookings">All Bookings</button>
+      <button type="button" class="tab-btn" data-tab="adminNotifs">SNS Log</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div class="tab-panel active" id="adminOverview">
+      <div class="overview-grid">
+        <div class="card-glass panel-pad">
+          <h3>Top Movies by Revenue</h3>
+          <div id="topMoviesChart" class="bar-chart mt-3"></div>
+        </div>
+        <div class="card-glass panel-pad">
+          <h3>AWS Infrastructure &amp; DynamoDB</h3>
+          <div id="adminAwsPanel" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movies CRUD Tab -->
+    <div class="tab-panel" id="adminMovies">
+      <div class="panel-toolbar">
+        <h3>Manage Movies</h3>
+        <button type="button" class="btn btn-primary btn-sm" id="addMovieBtn">+ Add Movie</button>
+      </div>
+      <div class="table-wrap card-glass">
+        <table class="data-table">
+          <thead>
+            <tr><th>Title</th><th>Language</th><th>Formats</th><th>Duration</th><th>Rating</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminMoviesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Theatres CRUD Tab -->
+    <div class="tab-panel" id="adminTheatres">
+      <div class="panel-toolbar">
+        <h3>Manage Theatres</h3>
+        <button type="button" class="btn btn-primary btn-sm" id="addTheatreBtn">+ Add Theatre</button>
+      </div>
+      <div class="table-wrap card-glass">
+        <table class="data-table">
+          <thead>
+            <tr><th>Theatre Name</th><th>City</th><th>Area</th><th>Screens</th><th>Amenities</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminTheatresBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Showtimes CRUD Tab -->
+    <div class="tab-panel" id="adminShows">
+      <div class="panel-toolbar">
+        <h3>Scheduled Showtimes</h3>
+        <button type="button" class="btn btn-primary btn-sm" id="addShowBtn">+ Schedule Show</button>
+      </div>
+      <div class="table-wrap card-glass">
+        <table class="data-table">
+          <thead>
+            <tr><th>Date &amp; Time</th><th>Movie</th><th>Theatre</th><th>Screen / Format</th><th>Booked</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminShowsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Bookings Tab -->
+    <div class="tab-panel" id="adminBookings">
+      <div class="table-wrap card-glass">
+        <table class="data-table">
+          <thead>
+            <tr><th>Booking ID</th><th>Customer</th><th>Movie</th><th>Show</th><th>Seats</th><th>Total</th><th>Status</th><th>SNS</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminBookingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SNS Log Tab -->
+    <div class="tab-panel" id="adminNotifs">
+      <div id="adminNotifsList" class="notif-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Movie Modal -->
+<div class="modal-backdrop" id="movieModal" hidden>
+  <div class="modal-card modal-lg">
+    <div class="modal-header">
+      <h3 id="movieModalTitle">Add New Movie</h3>
+      <button type="button" class="modal-close" data-close-modal="movieModal">&times;</button>
+    </div>
+    <form id="movieForm" class="modal-body">
+      <input type="hidden" id="mId" />
+      <div class="form-row-2">
+        <div class="form-group"><label>Title *</label><input type="text" id="mTitle" required /></div>
+        <div class="form-group"><label>Tagline</label><input type="text" id="mTagline" /></div>
+      </div>
+      <div class="form-group"><label>Synopsis</label><textarea id="mSynopsis" rows="2"></textarea></div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Language</label><input type="text" id="mLang" value="English" /></div>
+        <div class="form-group"><label>Duration (min)</label><input type="number" id="mDuration" value="130" min="60" max="260" /></div>
+        <div class="form-group"><label>Certificate</label><select id="mCert"><option>U</option><option selected>UA</option><option>A</option></select></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Genres (comma separated)</label><input type="text" id="mGenres" value="Sci-Fi, Thriller" /></div>
+        <div class="form-group"><label>Formats (comma separated)</label><input type="text" id="mFormats" value="IMAX 3D, Dolby Atmos, 2D" /></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Rating (1-5)</label><input type="number" id="mRating" value="4.6" step="0.1" min="1" max="5" /></div>
+        <div class="form-group"><label>Director</label><input type="text" id="mDirector" value="A. Kapoor" /></div>
+        <div class="form-group"><label>Status</label><select id="mStatus"><option value="now_showing">Now Showing</option><option value="coming_soon">Coming Soon</option></select></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Cast (comma separated)</label><input type="text" id="mCast" placeholder="Actor 1, Actor 2" /></div>
+        <div class="form-group"><label>Poster URL</label><input type="text" id="mPoster" value="/static/images/poster-solaris.svg" /></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="movieModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Movie</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Theatre Modal -->
+<div class="modal-backdrop" id="theatreModal" hidden>
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add New Theatre</h3>
+      <button type="button" class="modal-close" data-close-modal="theatreModal">&times;</button>
+    </div>
+    <form id="theatreForm" class="modal-body">
+      <div class="form-group"><label>Theatre Name *</label><input type="text" id="tName" required /></div>
+      <div class="form-row-2">
+        <div class="form-group"><label>City *</label><input type="text" id="tCity" required placeholder="Pune" /></div>
+        <div class="form-group"><label>Area</label><input type="text" id="tArea" placeholder="Koregaon Park" /></div>
+      </div>
+      <div class="form-group"><label>Address</label><input type="text" id="tAddress" /></div>
+      <div class="form-group"><label>Screens (comma separated)</label><input type="text" id="tScreens" value="IMAX 1, Dolby Audi 2" /></div>
+      <div class="form-group"><label>Amenities (comma separated)</label><input type="text" id="tAmenities" value="Dolby Atmos, Recliners, Parking" /></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="theatreModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Theatre</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Show Modal -->
+<div class="modal-backdrop" id="showModal" hidden>
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Schedule Showtime</h3>
+      <button type="button" class="modal-close" data-close-modal="showModal">&times;</button>
+    </div>
+    <form id="showForm" class="modal-body">
+      <div class="form-group"><label>Movie *</label><select id="sMovie" required></select></div>
+      <div class="form-group"><label>Theatre *</label><select id="sTheatre" required></select></div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Show Date *</label><input type="date" id="sDate" required /></div>
+        <div class="form-group"><label>Show Time *</label><input type="time" id="sTime" required value="19:30" /></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label>Screen Name</label><input type="text" id="sScreen" value="IMAX Hall 1" /></div>
+        <div class="form-group"><label>Format</label><select id="sFormat"><option>IMAX 3D</option><option>Dolby Atmos</option><option>4DX</option><option>2D</option><option>3D</option></select></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label>Regular (₹)</label><input type="number" id="sPriceReg" value="200" /></div>
+        <div class="form-group"><label>Premium (₹)</label><input type="number" id="sPricePrem" value="320" /></div>
+        <div class="form-group"><label>Recliner (₹)</label><input type="number" id="sPriceRec" value="520" /></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="showModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Schedule Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initAdminPage();
+  });
+</script>
+{% endblock %}

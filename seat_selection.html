@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Select Seats — {{ movie.title }} | Movie Magic{% endblock %}
+
+{% block content %}
+<section class="booking-header">
+  <div class="container booking-header-inner">
+    <div class="booking-show-meta">
+      <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="back-link">&larr; Change Showtime</a>
+      <h1>{{ movie.title }} <span class="cert-pill">{{ movie.certificate }}</span></h1>
+      <p class="muted">
+        {{ theatre.name }}, {{ theatre.area }}, {{ theatre.city }} &bull;
+        <strong>{{ show.screen_name }}</strong> &bull;
+        {{ show.format }} ({{ show.language }}) &bull;
+        <span class="mono">{{ show.show_date }} &bull; {{ show.show_time }}</span>
+      </p>
+    </div>
+    <div class="availability-pill level-{{ show.availability_level }}" id="availPill">
+      {{ show.available_seats }} seats available ({{ show.availability_label }})
+    </div>
+  </div>
+</section>
+
+<section class="seat-workspace" id="seatWorkspace" data-show-id="{{ show.show_id }}">
+  <div class="container seat-grid-layout">
+    <!-- Left: Auditorium Seat Map -->
+    <div class="auditorium-card card-glass">
+      <div class="screen-wrap">
+        <div class="screen-glow"></div>
+        <div class="screen-bar"></div>
+        <span class="screen-label">ALL EYES THIS WAY &bull; {{ show.format }} SCREEN</span>
+      </div>
+
+      <div id="seatMapContainer" class="seat-map-container">
+        <div class="loading-state">Loading real-time auditorium map...</div>
+      </div>
+
+      <div class="seat-legend">
+        <div><span class="seat-sample regular"></span> Regular</div>
+        <div><span class="seat-sample premium"></span> Premium</div>
+        <div><span class="seat-sample recliner"></span> Recliner</div>
+        <div><span class="seat-sample selected"></span> Selected</div>
+        <div><span class="seat-sample booked"></span> Occupied</div>
+      </div>
+    </div>
+
+    <!-- Right: Sticky Booking Summary -->
+    <aside class="summary-card card-glass">
+      <div class="summary-movie">
+        <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" />
+        <div>
+          <h3>{{ movie.title }}</h3>
+          <p class="muted">{{ show.format }} &bull; {{ show.language }}</p>
+          <p class="mono small">{{ show.show_date }} | {{ show.show_time }}</p>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="summary-section">
+        <div class="summary-row">
+          <span class="muted">Selected Seats</span>
+          <span class="mono" id="selectedCountLabel">0 / 10</span>
+        </div>
+        <div class="selected-chips" id="selectedSeatsChips">
+          <span class="muted small">Tap seats on the map to begin.</span>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Promo Code -->
+      <div class="promo-box">
+        <label for="promoInput">Promo Code</label>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="MAGIC50 / FIRST100" />
+          <button type="button" class="btn btn-ghost btn-sm" id="applyPromoBtn">Apply</button>
+        </div>
+        <small class="promo-feedback" id="promoFeedback"></small>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Price Breakdown -->
+      <div class="price-breakdown">
+        <div class="summary-row"><span>Tickets Subtotal</span><strong class="mono" id="priceSubtotal">₹0.00</strong></div>
+        <div class="summary-row"><span>Convenience Fee <small>(₹28/seat)</small></span><span class="mono" id="priceFee">₹0.00</span></div>
+        <div class="summary-row"><span>GST (18% on fee)</span><span class="mono" id="priceTax">₹0.00</span></div>
+        <div class="summary-row discount-row" id="discountRow" hidden>
+          <span>Promo Discount (<span id="discountCodeTag"></span>)</span>
+          <strong class="mono" id="priceDiscount">-₹0.00</strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total Payable</span>
+          <strong class="mono" id="priceTotal">₹0.00</strong>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Payment Method -->
+      <div class="payment-group">
+        <label>Payment Method <small class="muted">(simulated checkout)</small></label>
+        <div class="payment-options">
+          <label class="pay-opt"><input type="radio" name="paymentMethod" value="UPI" checked /><span>UPI</span></label>
+          <label class="pay-opt"><input type="radio" name="paymentMethod" value="Credit/Debit Card" /><span>Card</span></label>
+          <label class="pay-opt"><input type="radio" name="paymentMethod" value="Net Banking" /><span>NetBanking</span></label>
+          <label class="pay-opt"><input type="radio" name="paymentMethod" value="Wallet" /><span>Wallet</span></label>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg mt-4" id="confirmBookingBtn" disabled>
+        {% if current_user %}
+          Confirm &amp; Book Tickets
+        {% else %}
+          Sign In to Confirm Booking
+        {% endif %}
+      </button>
+
+      <p class="summary-note">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Atomic seat locking &amp; instant SNS email confirmation.
+      </p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initSeatSelection("{{ show.show_id }}");
+  });
+</script>
+{% endblock %}

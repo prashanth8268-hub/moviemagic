@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}My Bookings &amp; SNS Inbox | Movie Magic{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h1>My Bookings</h1>
+        <p class="muted">Manage your digital e-tickets, cancellations, and SNS email notifications.</p>
+      </div>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Book New Tickets</a>
+    </div>
+
+    <div class="tabs-bar">
+      <button type="button" class="tab-btn active" data-tab="bookingsTab">Tickets <span class="tab-count" id="bookingsCount">0</span></button>
+      <button type="button" class="tab-btn" data-tab="notificationsTab">SNS Notification Inbox <span class="tab-count" id="notifsCount">0</span></button>
+      <button type="button" class="tab-btn" data-tab="profileTab">Profile Settings</button>
+    </div>
+
+    <!-- Bookings Tab -->
+    <div class="tab-panel active" id="bookingsTab">
+      <div class="filter-chips-inline mb-3">
+        <button type="button" class="chip-filter active" data-status="all">All</button>
+        <button type="button" class="chip-filter" data-status="confirmed">Confirmed</button>
+        <button type="button" class="chip-filter" data-status="cancelled">Cancelled</button>
+      </div>
+      <div id="myBookingsList" class="bookings-list">
+        <div class="loading-state">Loading your tickets...</div>
+      </div>
+    </div>
+
+    <!-- SNS Inbox Tab -->
+    <div class="tab-panel" id="notificationsTab">
+      <div id="myNotifsList" class="notif-list">
+        <div class="loading-state">Loading SNS notifications...</div>
+      </div>
+    </div>
+
+    <!-- Profile Tab -->
+    <div class="tab-panel" id="profileTab">
+      <form id="profileForm" class="card-glass form-card">
+        <h3>Account Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="profName">Full Name</label>
+            <input type="text" id="profName" value="{{ current_user.full_name }}" required />
+          </div>
+          <div class="form-group">
+            <label for="profEmail">Email Address</label>
+            <input type="email" id="profEmail" value="{{ current_user.email }}" disabled />
+          </div>
+          <div class="form-group">
+            <label for="profPhone">Phone Number</label>
+            <input type="tel" id="profPhone" value="{{ current_user.phone or '' }}" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="profCity">Preferred City</label>
+            <select id="profCity">
+              {% for city in available_cities %}
+                <option value="{{ city }}" {% if current_user.preferred_city == city %}selected{% endif %}>{{ city }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initMyBookingsPage();
+  });
+</script>
+{% endblock %}

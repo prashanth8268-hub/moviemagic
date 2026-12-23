@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}E-Ticket {{ booking.booking_id }} | Movie Magic{% endblock %}
+
+{% block content %}
+<section class="ticket-page">
+  <div class="container ticket-container">
+    <div class="ticket-status-banner {% if booking.status == 'cancelled' %}cancelled{% endif %}">
+      {% if booking.status == 'confirmed' %}
+        <div class="status-icon">&#10003;</div>
+        <div>
+          <h2>Booking Confirmed!</h2>
+          <p>Your seats are locked and your confirmation email has been processed via {% if notification and notification.channel == 'SNS_EMAIL' %}Amazon SNS{% else %}Local Simulated SNS{% endif %}.</p>
+        </div>
+      {% else %}
+        <div class="status-icon">&#10005;</div>
+        <div>
+          <h2>Booking Cancelled</h2>
+          <p>These seats have been released back into live inventory.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Printable Digital E-Ticket Stub -->
+    <div class="ticket-stub" id="printableTicket">
+      <div class="ticket-left">
+        <div class="ticket-top-row">
+          <span class="ticket-brand">Movie<span>Magic</span></span>
+          <span class="ticket-badge status-{{ booking.status }}">{{ booking.status|upper }}</span>
+        </div>
+
+        <div class="ticket-main">
+          <img src="{{ booking.movie_poster }}" alt="{{ booking.movie_title }}" class="ticket-poster" />
+          <div class="ticket-info">
+            <h1>{{ booking.movie_title }}</h1>
+            <p class="ticket-format">{{ booking.format }} &bull; {{ booking.language }}</p>
+            <div class="ticket-meta-grid">
+              <div><small>Theatre</small><strong>{{ booking.theatre_name }}</strong><span>{{ booking.city }} &bull; {{ booking.screen_name }}</span></div>
+              <div><small>Date &amp; Time</small><strong class="mono">{{ booking.show_date }}</strong><span class="mono">{{ booking.show_time }}</span></div>
+              <div><small>Seats</small><strong class="mono seats-highlight">{{ booking.seat_codes | join(', ') }}</strong><span>{{ booking.seat_codes | length }} ticket(s)</span></div>
+              <div><small>Booked By</small><strong>{{ booking.user_name }}</strong><span>{{ booking.user_email }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-invoice">
+          <div><small>Subtotal</small><span class="mono">₹{{ "%.2f"|format(booking.subtotal) }}</span></div>
+          <div><small>Conv. Fee + GST</small><span class="mono">₹{{ "%.2f"|format(booking.convenience_fee + booking.tax) }}</span></div>
+          {% if booking.discount and booking.discount > 0 %}
+            <div class="disc"><small>Promo ({{ booking.promo_code }})</small><span class="mono">-₹{{ "%.2f"|format(booking.discount) }}</span></div>
+          {% endif %}
+          <div class="tot"><small>Total Paid ({{ booking.payment_method }})</small><strong class="mono">₹{{ "%.2f"|format(booking.total_amount) }}</strong></div>
+        </div>
+      </div>
+
+      <div class="ticket-perf" aria-hidden="true"></div>
+
+      <div class="ticket-right">
+        <span class="mono booking-id-label">BOOKING ID</span>
+        <strong class="mono booking-id-val">{{ booking.booking_id }}</strong>
+        <div class="qr-box" aria-label="Ticket verification QR code">
+          <svg viewBox="0 0 {{ qr_matrix|length }} {{ qr_matrix|length }}" width="150" height="150" shape-rendering="crispEdges">
+            <rect width="100%" height="100%" fill="#FFFFFF"/>
+            {% for row in qr_matrix %}
+              {% set r = loop.index0 %}
+              {% for cell in row %}
+                {% if cell == 1 %}
+                  <rect x="{{ loop.index0 }}" y="{{ r }}" width="1" height="1" fill="#0B0D12"/>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </svg>
+        </div>
+        <small class="qr-caption">Scan at cinema entrance</small>
+        <div class="ticket-sns-tag">
+          SNS: {{ (booking.sns_status or 'simulated')|upper }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="ticket-actions no-print">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF Ticket</button>
+      <a href="{{ url_for('my_bookings') }}" class="btn btn-glass">All My Bookings</a>
+      <a href="{{ url_for('index') }}" class="btn btn-ghost">Book Another Movie</a>
+      {% if booking.status == 'confirmed' %}
+        <button type="button" class="btn btn-danger-outline" id="cancelTicketBtn" data-booking-id="{{ booking.booking_id }}">Cancel Booking</button>
+      {% endif %}
+    </div>
+
+    <!-- SNS Email Preview Card -->
+    {% if notification %}
+      <div class="sns-preview card-glass no-print">
+        <div class="sns-preview-head">
+          <div>
+            <span class="eyebrow">{{ 'Amazon SNS Email Dispatch' if notification.channel == 'SNS_EMAIL' else 'Simulated Amazon SNS Email Notification' }}</span>
+            <h3>{{ notification.subject }}</h3>
+          </div>
+          <span class="sns-pill status-{{ notification.status }}">{{ notification.status|upper }}</span>
+        </div>
+        <div class="sns-meta mono small">
+          <span>To: {{ notification.recipient_email }}</span>
+          <span>Event: {{ notification.event_type }}</span>
+          <span>MessageId: {{ notification.aws_message_id }}</span>
+        </div>
+        <pre class="sns-body">{{ notification.message }}</pre>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initTicketPage();
+  });
+</script>
+{% endblock %}

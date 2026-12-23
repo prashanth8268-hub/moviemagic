@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 680" width="1600" height="680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#07090F"/>
+      <stop offset="45%" stop-color="#111320"/>
+      <stop offset="78%" stop-color="#22101A"/>
+      <stop offset="100%" stop-color="#090A12"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="1" y1="0.1" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#F5B731" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#E50914" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="76%" cy="34%" r="36%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#E50914" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1600" height="680" fill="url(#bg)"/>
+  <circle cx="1220" cy="230" r="380" fill="url(#screenGlow)" filter="url(#blur)"/>
+  <!-- Glowing Cinema Projector Beam -->
+  <polygon points="1540,70 420,420 420,660 1580,260" fill="url(#beam)"/>
+  <!-- Subtle perspective cinema screen -->
+  <path d="M980 120 Q1260 95 1510 140 L1510 385 Q1260 350 980 376 Z" fill="#181C2E" stroke="#F5B731" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M1004 140 Q1260 118 1486 158 L1486 364 Q1260 332 1004 356 Z" fill="#0E1220"/>
+  <!-- Stylized film horizon inside screen -->
+  <ellipse cx="1250" cy="245" rx="160" ry="38" transform="rotate(-12 1250 245)" fill="none" stroke="#F5B731" stroke-width="3" opacity="0.7"/>
+  <circle cx="1250" cy="245" r="56" fill="#07090F" stroke="#FDE68A" stroke-width="2"/>
+  <!-- Tiered velvet seats silhouettes -->
+  <g fill="#1F0B12" opacity="0.9">
+    <path d="M0 540 L1600 450 L1600 680 L0 680 Z"/>
+  </g>
+  <g fill="#3B0D18" opacity="0.65">
+    <rect x="860" y="458" width="48" height="36" rx="10"/><rect x="920" y="454" width="48" height="36" rx="10"/>
+    <rect x="980" y="450" width="48" height="36" rx="10"/><rect x="1040" y="446" width="48" height="36" rx="10"/>
+    <rect x="1100" y="442" width="48" height="36" rx="10"/><rect x="1160" y="438" width="48" height="36" rx="10"/>
+    <rect x="1220" y="434" width="48" height="36" rx="10"/><rect x="1280" y="430" width="48" height="36" rx="10"/>
+    <rect x="1340" y="426" width="48" height="36" rx="10"/><rect x="1400" y="422" width="48" height="36" rx="10"/>
+    <rect x="800" y="518" width="58" height="44" rx="12"/><rect x="872" y="514" width="58" height="44" rx="12"/>
+    <rect x="944" y="510" width="58" height="44" rx="12"/><rect x="1016" y="506" width="58" height="44" rx="12"/>
+    <rect x="1088" y="502" width="58" height="44" rx="12"/><rect x="1160" y="498" width="58" height="44" rx="12"/>
+    <rect x="1232" y="494" width="58" height="44" rx="12"/><rect x="1304" y="490" width="58" height="44" rx="12"/>
+    <rect x="1376" y="486" width="58" height="44" rx="12"/><rect x="1448" y="482" width="58" height="44" rx="12"/>
+  </g>
+  <!-- Warm step lights -->
+  <g fill="#F5B731" opacity="0.5">
+    <rect x="920" y="504" width="14" height="3" rx="1"/><rect x="1080" y="496" width="14" height="3" rx="1"/>
+    <rect x="1240" y="488" width="14" height="3" rx="1"/><rect x="1400" y="480" width="14" height="3" rx="1"/>
+  </g>
+  <!-- Left dark vignette for crisp text readability -->
+  <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#07090F"/>
+    <stop offset="52%" stop-color="#07090F" stop-opacity="0.88"/>
+    <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="1100" height="680" fill="url(#fadeL)"/>
+</svg>

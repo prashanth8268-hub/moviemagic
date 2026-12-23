@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — Showtimes | Movie Magic{% endblock %}
+
+{% block content %}
+<section class="movie-hero" style="--accent: {{ movie.accent_color or '#E50914' }};">
+  <div class="movie-hero-bg" style="background-image: url('{{ movie.poster_url }}');"></div>
+  <div class="movie-hero-scrim"></div>
+  <div class="container movie-hero-inner">
+    <div class="detail-poster-wrap">
+      <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" class="detail-poster" />
+    </div>
+    <div class="detail-info">
+      <div class="detail-badges">
+        <span class="badge-cert">{{ movie.certificate }}</span>
+        <span class="badge-rating">&#9733; {{ "%.1f"|format(movie.rating) }} / 5 <small>({{ "{:,}".format(movie.votes) }} votes)</small></span>
+        {% if movie.status == 'coming_soon' %}
+          <span class="badge-soon">Coming Soon</span>
+        {% else %}
+          <span class="badge-live">Now Showing</span>
+        {% endif %}
+      </div>
+      <h1>{{ movie.title }}</h1>
+      {% if movie.tagline %}
+        <p class="detail-tagline">&ldquo;{{ movie.tagline }}&rdquo;</p>
+      {% endif %}
+      <div class="detail-meta">
+        <span>{{ movie.duration_min }} min</span>
+        <span>&bull;</span>
+        <span>{{ movie.genres | join(', ') }}</span>
+        <span>&bull;</span>
+        <span>Release: {{ movie.release_date }}</span>
+      </div>
+      <div class="format-chips">
+        {% for fmt in movie.formats %}
+          <span class="chip">{{ fmt }}</span>
+        {% endfor %}
+        {% for lang in movie.languages_available or [movie.language] %}
+          <span class="chip chip-outline">{{ lang }}</span>
+        {% endfor %}
+      </div>
+      <p class="detail-synopsis">{{ movie.synopsis }}</p>
+      <div class="detail-crew">
+        <div><small>Director</small><strong>{{ movie.director }}</strong></div>
+        <div><small>Cast</small><strong>{{ movie.cast | join(', ') if movie.cast else 'TBA' }}</strong></div>
+      </div>
+      <div class="hero-cta mt-4">
+        {% if movie.status == 'now_showing' %}
+          <a href="#showtimes" class="btn btn-primary btn-lg">Select Showtime &amp; Seats</a>
+        {% else %}
+          <a href="{{ url_for('index') }}" class="btn btn-glass btn-lg">Browse Now Showing</a>
+        {% endif %}
+        <a href="{{ url_for('index') }}" class="btn btn-ghost">&larr; Back to Movies</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showtimes-section" id="showtimes" data-movie-id="{{ movie.movie_id }}">
+  <div class="container">
+    {% if movie.status == 'coming_soon' %}
+      <div class="empty-state card-glass">
+        <h3>Advance Bookings Opening Soon</h3>
+        <p class="muted">Releases on {{ movie.release_date }}. Check back soon to lock your favorite seats.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">Explore Active Shows</a>
+      </div>
+    {% else %}
+      <div class="showtime-controls card-glass">
+        <div class="date-strip" id="dateStrip" aria-label="Select show date"></div>
+        <div class="showtime-filters">
+          <select id="detailCitySelect" aria-label="City">
+            <option value="all">All Cities</option>
+            {% for city in available_cities %}
+              <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+          <select id="detailFormatSelect" aria-label="Format">
+            <option value="all">All Formats</option>
+            {% for fmt in movie.formats %}
+              <option value="{{ fmt }}">{{ fmt }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <span><i class="dot ok"></i> Available</span>
+        <span><i class="dot warning"></i> Filling Fast</span>
+        <span><i class="dot critical"></i> Almost Full</span>
+        <span><i class="dot soldout"></i> Sold Out</span>
+      </div>
+
+      <div id="theatreShowtimesList" class="theatres-list">
+        <div class="loading-state">Loading live showtimes...</div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    window.MovieMagic.initMovieDetail("{{ movie.movie_id }}", "{{ movie.status }}");
+  });
+</script>
+{% endblock %}

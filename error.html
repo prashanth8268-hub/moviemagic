@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — Movie Magic{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="empty-state card-glass error-state">
+      <div class="error-code mono">{{ code }}</div>
+      <h1>{{ message }}</h1>
+      <p class="muted">Let's get you back to the box office.</p>
+      <div class="mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Movies</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
